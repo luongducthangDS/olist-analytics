@@ -7,11 +7,12 @@ Generates:
 - 04_monthly_late_spikes.png (Standalone: Peak month seasonality spikes)
 """
 from pathlib import Path
+
 import duckdb
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "reports" / "figures"

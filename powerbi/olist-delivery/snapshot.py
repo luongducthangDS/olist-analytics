@@ -3,7 +3,6 @@ from pathlib import Path
 
 import duckdb
 
-
 ROOT = Path(__file__).resolve().parents[2]
 DELAY = [(0, "Đúng hạn / sớm"), (1, "Trễ 1–3 ngày"), (2, "Trễ 4–7 ngày"), (3, "Trễ từ 8 ngày")]
 MIN_RATE = 30

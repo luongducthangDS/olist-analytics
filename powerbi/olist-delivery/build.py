@@ -10,7 +10,6 @@ from pathlib import Path
 
 from snapshot import DELAY, MIN_RATE, MIN_ROUTE, RANK_LIMIT, ROOT, snapshot
 
-
 HERE = Path(__file__).resolve().parent
 NAME, FACT = "OlistDelivery", "Giao hàng"
 TIME, ROUTE, DELAYS, QA = "Thời gian", "Tuyến vận tải", "Độ trễ", "Đối soát SQL"
