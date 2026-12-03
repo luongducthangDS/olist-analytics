@@ -1,0 +1,11 @@
+relationship 7473e910-dad8-5a42-95a2-2dce441ce3a5
+	fromColumn: 'Giao hàng'.'MonthKey'
+	toColumn: 'Thời gian'.'MonthKey'
+
+relationship e4b608ad-2d1d-5146-ae69-fe65cae008cf
+	fromColumn: 'Giao hàng'.'Route'
+	toColumn: 'Tuyến vận tải'.'Tuyến'
+
+relationship fbaf2763-e235-5f8e-aae5-aa6858fd1968
+	fromColumn: 'Giao hàng'.'DelayKey'
+	toColumn: 'Độ trễ'.'DelayKey'

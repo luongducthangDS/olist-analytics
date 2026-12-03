@@ -1,0 +1,12 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table 'Giao hàng'
+ref table 'Thời gian'
+ref table 'Tuyến vận tải'
+ref table 'Độ trễ'
+ref table 'Đối soát SQL'

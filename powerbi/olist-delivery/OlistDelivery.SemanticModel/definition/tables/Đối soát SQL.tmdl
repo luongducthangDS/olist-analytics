@@ -1,0 +1,127 @@
+table 'Đối soát SQL'
+	lineageTag: da592cbf-4698-5b17-bc5c-f16c2e831f88
+
+	column 'CaseKey'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CaseKey
+		lineageTag: 46469d58-4f82-5982-b567-8e9f0f37c4f2
+
+	column 'Kịch bản'
+		dataType: string
+		sortByColumn: 'CaseKey'
+		summarizeBy: none
+		sourceColumn: Kịch bản
+		lineageTag: 152ad831-9d9b-5234-8803-e1cf993858d7
+
+	column 'CheckYear'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CheckYear
+		lineageTag: 9f885995-60e3-54c8-8984-676741dbcfe9
+
+	column 'CheckMonth'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CheckMonth
+		lineageTag: f3affc31-b674-58b7-aa3b-a888bebd4915
+
+	column 'CheckRegion'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CheckRegion
+		lineageTag: 63d45171-fb45-5cbe-b71d-46d276bc8f30
+
+	column 'CheckRoute'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: CheckRoute
+		lineageTag: 2373de6c-460b-56ca-8e9a-c8f0c2ff06ba
+
+	column 'CheckDelay'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CheckDelay
+		lineageTag: e4c16e6c-81d7-52dd-8a12-a56474818726
+
+	column 'Đơn SQL'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Đơn SQL
+		lineageTag: 95202b78-8752-5e5d-9299-cf99d799cb2d
+
+	column 'Trễ SQL'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Trễ SQL
+		lineageTag: 2df9625c-07f0-53e5-8579-d301692aa745
+
+	column 'Có đánh giá SQL'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Có đánh giá SQL
+		lineageTag: 67d572f2-4543-5189-bdf4-6f78fb9cbbd0
+
+	column '1–2 sao SQL'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: 1–2 sao SQL
+		lineageTag: f4cf6e8a-e438-54e4-ae7d-c96b554f29a9
+
+	column 'Tỷ lệ trễ SQL'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: Tỷ lệ trễ SQL
+		lineageTag: 229fe08e-e3b1-5c1f-ad79-3d230b517d50
+
+	column 'Điểm TB SQL'
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Điểm TB SQL
+		lineageTag: 01b59687-1e38-5fe3-8a34-7c985a214511
+
+	column 'Tỷ lệ thấp SQL'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: Tỷ lệ thấp SQL
+		lineageTag: 50eebb2c-3a31-5c06-8b11-0f6244964222
+
+	column 'Nền SQL'
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: Nền SQL
+		lineageTag: 773fbfda-703e-539d-8e84-647eac14b252
+
+	column 'Vượt nền SQL'
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: none
+		sourceColumn: Vượt nền SQL
+		lineageTag: 5ac22b24-431d-5ccf-b32a-0604b9408aeb
+
+	partition 'Đối soát SQL' = m
+		mode: import
+		source =
+				let
+				    Blob = Binary.Decompress(Binary.FromText("bVRLbhw3EN3PKfoAdLt+ZFVdIQsjcITsDVuQNhoDtmLAOwOBsw6SZTbSIisfwIi0CJDRRcYnySOnZwaypolhszlkvcdXr8jl7O3mZj29ebW+nK6293+/LoRWyjMu2cyptKpWsoZYYRGXQjM1d6Uk8gz2WrPYzLWGZ5VkbV4Zq1iCWrBYZG12el/OlJaAYXdJCTl/xrqS8uLh16tJMFtGtxAyNWlFrCqGlFGqsPW4iB8t0qWSJcBBx42SG1X2iLRBBzsIkxHa2ChObcTUSg/oUUa3oFdx92LkHdeaFLAe6KDeopIzWxi3oQbeoQiKwC1bh1fFwJ0ygT6mnm7s8FbOLje364uJ9PkC31+kOxZOGLFKlJYWhc2H1pFNFXxMRBOwRWdI36C0matIQsRZmJ1rI27M6db85M5OopafN/+Aw4u3796cv78+H6Y4fAxzkMEQXKlAvlow0CFyB2ABSLAGWKTTTgNFIsaSBuTKwVQDmsdJX1T12YxdFQslM1etnP3ycXv373r66cfp229/TC9/2Dn1+AlWwXWwkgLvYdRkpN66F7WqEHUS0CYcmQ+CYRV95wWRNY5PnuaVObtAKZgaB2myGg6N6b+v0/UTfnv3PKJoKJBeVHBS1pJMnWCFOFjdDWuMQhrpo0rU9v2g+N1z0kOqOkM5q1a959V9FeXh980d0nm5vbtdT8+n99v7v66WQu8JTFDqbzMtIbuzw8WSpAFKNaFS1D6b0lwr3B8UDh+Nld0xWc7ebe8/T9fb+y9TTOuLzc3HBUGLBMpl13lwESE4Bht5hjG4V5OyiYMyYjnugYBpkAMUTM/iAsF00HpvxaH7wOVvn/7UBXbR/ehXLt0S+x/qvIfUGUWgLUygsXQGQFGtY4yE4FpSP4Lz4VpoR9RHp+1/7Q+8tN0hMXcII+NGmz5sbqbrx3W+v+4OpU5L68/qfw==", BinaryEncoding.Base64), Compression.Deflate),
+				    Columns = {"CaseKey", "Kịch bản", "CheckYear", "CheckMonth", "CheckRegion", "CheckRoute", "CheckDelay", "Đơn SQL", "Trễ SQL", "Có đánh giá SQL", "1–2 sao SQL", "Tỷ lệ trễ SQL", "Điểm TB SQL", "Tỷ lệ thấp SQL", "Nền SQL", "Vượt nền SQL"},
+				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"CaseKey", Int64.Type}, {"Kịch bản", type text}, {"CheckYear", Int64.Type}, {"CheckMonth", Int64.Type}, {"CheckRegion", type text}, {"CheckRoute", type text}, {"CheckDelay", Int64.Type}, {"Đơn SQL", Int64.Type}, {"Trễ SQL", Int64.Type}, {"Có đánh giá SQL", Int64.Type}, {"1–2 sao SQL", Int64.Type}, {"Tỷ lệ trễ SQL", type number}, {"Điểm TB SQL", type number}, {"Tỷ lệ thấp SQL", type number}, {"Nền SQL", type number}, {"Vượt nền SQL", type number}}, "en-US")
+				in Typed
+
+	annotation PBI_ResultType = Table

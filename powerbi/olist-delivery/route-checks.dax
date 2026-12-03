@@ -1,0 +1,24 @@
+// The ranking and signed excess must match SQL overall and with year + region applied.
+EVALUATE
+VAR AllRoutes =
+    SUMMARIZECOLUMNS (
+        'Tuyến vận tải'[Tuyến],
+        "Orders", [Top · Số đơn], "Late", [Top · Đơn trễ],
+        "Rate", [Top · Tỷ lệ trễ], "Excess", [Top · Đơn vượt nền]
+    )
+VAR Northeast2018 =
+    SUMMARIZECOLUMNS (
+        'Tuyến vận tải'[Tuyến],
+        TREATAS ( { 2018 }, 'Thời gian'[Năm] ),
+        TREATAS ( { "Nordeste" }, 'Tuyến vận tải'[Vùng nhận] ),
+        "Orders", [Top · Số đơn], "Late", [Top · Đơn trễ],
+        "Rate", [Top · Tỷ lệ trễ], "Excess", [Top · Đơn vượt nền]
+    )
+RETURN
+    UNION (
+        SELECTCOLUMNS ( AllRoutes, "Scope", "overall", "Route", [Tuyến], "Orders", [Orders],
+            "Late", [Late], "Rate", [Rate], "Excess", [Excess] ),
+        SELECTCOLUMNS ( Northeast2018, "Scope", "2018_nordeste", "Route", [Tuyến], "Orders", [Orders],
+            "Late", [Late], "Rate", [Rate], "Excess", [Excess] )
+    )
+ORDER BY [Scope], [Excess] DESC, [Route]

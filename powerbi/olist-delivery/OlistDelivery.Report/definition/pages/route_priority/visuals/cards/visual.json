@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "cards",
+  "position": {
+    "x": 24,
+    "y": 181,
+    "width": 1232,
+    "height": 87,
+    "z": 4,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Đơn đã giao"
+                }
+              },
+              "queryRef": "Giao hàng.Đơn đã giao",
+              "nativeQueryRef": "Đơn đã giao"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Đơn giao trễ"
+                }
+              },
+              "queryRef": "Giao hàng.Đơn giao trễ",
+              "nativeQueryRef": "Đơn giao trễ"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Tỷ lệ giao trễ"
+                }
+              },
+              "queryRef": "Giao hàng.Tỷ lệ giao trễ",
+              "nativeQueryRef": "Tỷ lệ giao trễ"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Tỷ lệ trễ toàn mạng"
+                }
+              },
+              "queryRef": "Giao hàng.Tỷ lệ trễ toàn mạng",
+              "nativeQueryRef": "Tỷ lệ trễ toàn mạng"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    }
+  }
+}

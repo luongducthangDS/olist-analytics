@@ -1,0 +1,35 @@
+table 'Thời gian'
+	lineageTag: fbc095da-7eb2-5283-9966-6ed00fe2c642
+
+	column 'MonthKey'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: MonthKey
+		lineageTag: 553c4d62-70c5-5d75-8eef-2b7a5cea0c55
+
+	column 'Tháng mua'
+		dataType: string
+		sortByColumn: 'MonthKey'
+		summarizeBy: none
+		sourceColumn: Tháng mua
+		lineageTag: 3d734476-4b48-5411-a111-8a8b5ee08cb6
+
+	column 'Năm'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Năm
+		lineageTag: 7db74343-32a3-5818-93d9-766f1ed73a58
+
+	partition 'Thời gian' = m
+		mode: import
+		source =
+				let
+				    Blob = Binary.Decompress(Binary.FromText("Tc9BDsMwCETRfc7SSAbbgO9/sTbiq5kNg97u+7AY5+O/udnrOTba2DbH/G857PnzZtscc7GJTbGFLbGNbbHAQiyxFCusxA52XuumpA2jw6TD6LC3o7qz6K02x1xsYlNsYUtsY1sssBBLLMUK672+", BinaryEncoding.Base64), Compression.Deflate),
+				    Columns = {"MonthKey", "Tháng mua", "Năm"},
+				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"MonthKey", Int64.Type}, {"Tháng mua", type text}, {"Năm", Int64.Type}}, "en-US")
+				in Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,29 @@
+table 'Độ trễ'
+	lineageTag: a4259f20-ce3a-512d-bb0e-326d86081231
+
+	column 'DelayKey'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: DelayKey
+		lineageTag: f34b576f-81c6-5d31-b187-d40d8876317c
+
+	column 'Nhóm độ trễ'
+		dataType: string
+		sortByColumn: 'DelayKey'
+		summarizeBy: none
+		sourceColumn: Nhóm độ trễ
+		lineageTag: 8896eeff-d10b-58a2-9771-5831cc4c78f3
+
+	partition 'Độ trễ' = m
+		mode: import
+		source =
+				let
+				    Blob = Binary.Decompress(Binary.FromText("M9A5MuHwrrx0hYyHuxbmKegrFD/cPTuXy1AnpOjh7lYFw0cNk40V8tIPL6jkMoKKmQDFzKFixlCxkoe7VytYQAUB", BinaryEncoding.Base64), Compression.Deflate),
+				    Columns = {"DelayKey", "Nhóm độ trễ"},
+				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"DelayKey", Int64.Type}, {"Nhóm độ trễ", type text}}, "en-US")
+				in Typed
+
+	annotation PBI_ResultType = Table

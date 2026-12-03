@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "audit_scope",
+  "position": {
+    "x": 24,
+    "y": 108,
+    "width": 1232,
+    "height": 66,
+    "z": 1,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Kiểm tra bộ lọc và mẫu số",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "color": "#18324B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "SQL tính ở cấp đơn. DAX tính lại từ fact tổng hợp, gồm các case năm, tuyến, nhóm trễ, mẫu nhỏ và nhóm rỗng.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "normal",
+                      "fontFamily": "Segoe UI",
+                      "color": "#18324B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

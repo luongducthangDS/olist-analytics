@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "notes",
+  "position": {
+    "x": 24,
+    "y": 646,
+    "width": 1232,
+    "height": 90,
+    "z": 7,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Dùng cả số đơn trễ và tỷ lệ để nhận diện tháng cần tăng năng lực.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "color": "#18324B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Mỗi đơn đã giao chỉ tính một lần. Trễ khi ngày giao thực tế sau ngày cam kết. Biểu đồ tỷ lệ ẩn nhóm dưới 30 đơn.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "normal",
+                      "fontFamily": "Segoe UI",
+                      "color": "#18324B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

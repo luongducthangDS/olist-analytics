@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "route_detail",
+  "position": {
+    "x": 575,
+    "y": 281,
+    "width": 681,
+    "height": 351,
+    "z": 6,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tuyến vận tải"
+                    }
+                  },
+                  "Property": "Tuyến"
+                }
+              },
+              "queryRef": "Tuyến vận tải.Tuyến",
+              "nativeQueryRef": "Tuyến"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Top · Số đơn"
+                }
+              },
+              "queryRef": "Giao hàng.Top · Số đơn",
+              "nativeQueryRef": "Top · Số đơn"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Top · Đơn trễ"
+                }
+              },
+              "queryRef": "Giao hàng.Top · Đơn trễ",
+              "nativeQueryRef": "Top · Đơn trễ"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Top · Tỷ lệ trễ"
+                }
+              },
+              "queryRef": "Giao hàng.Top · Tỷ lệ trễ",
+              "nativeQueryRef": "Top · Tỷ lệ trễ"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Top · Đơn vượt nền"
+                }
+              },
+              "queryRef": "Giao hàng.Top · Đơn vượt nền",
+              "nativeQueryRef": "Top · Đơn vượt nền"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Giao hàng"
+                  }
+                },
+                "Property": "Top · Đơn vượt nền"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Số đơn, tỷ lệ trễ và mức vượt nền'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

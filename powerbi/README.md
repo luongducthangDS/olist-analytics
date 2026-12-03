@@ -1,6 +1,10 @@
-# Rebuild the report in Power BI (about 45 minutes)
+# Power BI
 
-The repo ships the model, not a click-built file: `analysis/build_dashboard.py` exports a star schema to
+[Open the Olist Delivery project and see all four pages](olist-delivery/README.md). The supplied PBIP uses an embedded aggregate model and reconciles nine DAX measures across 12 scenarios. It opens directly in Power BI Desktop. Select **Refresh** on first open.
+
+## Optional order-grain model
+
+For other analyses that need order-grain fields, `analysis/build_dashboard.py` exports a star schema to
 `powerbi/*.csv` (SQL in `sql/10_powerbi_export.sql`, keys checked by `pytest`), `power_query.m` loads it with fixed
 types, and `measures.dax` holds the measures.
 
@@ -40,7 +44,7 @@ Create the 9 measures in [`measures.dax`](measures.dax). Formats: `Late Rate`, `
 Read the comment above `Excess Late Orders`: a filter on `dim_state` reaches the fact table through the
 relationship, so removing the filter on `fact_orders[customer_state]` alone is not enough.
 
-## 5. One page (20 minutes)
+## 5. Suggested visuals for the order-grain model
 
 - Cards: `Orders`, `Late Rate`, `Avg Review`, `Negative Review Rate`.
 - Line and clustered column chart: X `dim_date[month_start]`, column `Orders`, line `Late Rate`.
@@ -65,7 +69,4 @@ The numbers must match `reports/results.json`:
 
 If every state or region shows 0, the measure lost `REMOVEFILTERS ( dim_state )`.
 
-## 7. Save
-
-Save as `powerbi/olist_delivery.pbix`, export a screenshot to `reports/figures/04_powerbi_report.png` and add it to
-the main README.
+The ready-to-use screenshots and validation files are in [Olist Delivery](olist-delivery/README.md).

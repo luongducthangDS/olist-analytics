@@ -1,0 +1,16 @@
+// Refresh OlistDelivery.pbip, then compare these values against validation.json / qa_cases.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Đối soát SQL'[CaseKey],
+    "OrdersActual", [Đơn DAX],
+    "LateActual", [Trễ DAX],
+    "ReviewedActual", [Có đánh giá DAX],
+    "LowActual", [1–2 sao DAX],
+    "LateRateActual", [Tỷ lệ trễ DAX],
+    "AvgReviewActual", [Điểm TB DAX],
+    "LowRateActual", [Tỷ lệ thấp DAX],
+    "BaselineActual", [Nền DAX],
+    "ExcessActual", [Vượt nền DAX],
+    "Status", [Kết quả QA]
+)
+ORDER BY 'Đối soát SQL'[CaseKey]

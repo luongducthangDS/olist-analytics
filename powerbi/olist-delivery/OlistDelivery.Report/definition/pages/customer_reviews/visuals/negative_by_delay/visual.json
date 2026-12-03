@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "negative_by_delay",
+  "position": {
+    "x": 24,
+    "y": 301,
+    "width": 535,
+    "height": 329,
+    "z": 5,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Độ trễ"
+                    }
+                  },
+                  "Property": "Nhóm độ trễ"
+                }
+              },
+              "queryRef": "Độ trễ.Nhóm độ trễ",
+              "nativeQueryRef": "Nhóm độ trễ",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Tỷ lệ 1–2 sao"
+                }
+              },
+              "queryRef": "Giao hàng.Tỷ lệ 1–2 sao",
+              "nativeQueryRef": "Tỷ lệ 1–2 sao"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Đơn có đánh giá"
+                }
+              },
+              "queryRef": "Giao hàng.Đơn có đánh giá",
+              "nativeQueryRef": "Đơn có đánh giá"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Đơn 1–2 sao"
+                }
+              },
+              "queryRef": "Giao hàng.Đơn 1–2 sao",
+              "nativeQueryRef": "Đơn 1–2 sao"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Độ trễ"
+                  }
+                },
+                "Property": "Nhóm độ trễ"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tỷ lệ 1–2 sao theo số ngày trễ'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

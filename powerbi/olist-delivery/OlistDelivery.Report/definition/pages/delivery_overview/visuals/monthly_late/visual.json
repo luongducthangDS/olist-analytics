@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "monthly_late",
+  "position": {
+    "x": 645,
+    "y": 301,
+    "width": 611,
+    "height": 329,
+    "z": 6,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thời gian"
+                    }
+                  },
+                  "Property": "Tháng mua"
+                }
+              },
+              "queryRef": "Thời gian.Tháng mua",
+              "nativeQueryRef": "Tháng mua",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Tỷ lệ trễ đủ mẫu"
+                }
+              },
+              "queryRef": "Giao hàng.Tỷ lệ trễ đủ mẫu",
+              "nativeQueryRef": "Tỷ lệ trễ đủ mẫu"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Đơn đã giao"
+                }
+              },
+              "queryRef": "Giao hàng.Đơn đã giao",
+              "nativeQueryRef": "Đơn đã giao"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Đơn giao trễ"
+                }
+              },
+              "queryRef": "Giao hàng.Đơn giao trễ",
+              "nativeQueryRef": "Đơn giao trễ"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Thời gian"
+                  }
+                },
+                "Property": "Tháng mua"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tỷ lệ trễ theo tháng mua'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "lineStyles": [
+        {
+          "properties": {
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'straight'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "monthly_volume",
+  "position": {
+    "x": 24,
+    "y": 301,
+    "width": 605,
+    "height": 329,
+    "z": 5,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Thời gian"
+                    }
+                  },
+                  "Property": "Tháng mua"
+                }
+              },
+              "queryRef": "Thời gian.Tháng mua",
+              "nativeQueryRef": "Tháng mua",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Đơn đã giao"
+                }
+              },
+              "queryRef": "Giao hàng.Đơn đã giao",
+              "nativeQueryRef": "Đơn đã giao"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Giao hàng"
+                    }
+                  },
+                  "Property": "Đơn giao trễ"
+                }
+              },
+              "queryRef": "Giao hàng.Đơn giao trễ",
+              "nativeQueryRef": "Đơn giao trễ"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Thời gian"
+                  }
+                },
+                "Property": "Tháng mua"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Số đơn đã giao và số đơn trễ theo tháng'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

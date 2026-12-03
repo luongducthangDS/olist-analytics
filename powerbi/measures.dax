@@ -18,7 +18,7 @@ Avg Review = AVERAGE ( fact_orders[review_score] )
 
 Negative Review Rate =
 DIVIDE (
-    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[review_score] <= 2 ),
+    CALCULATE ( COUNTROWS ( fact_orders ), NOT ISBLANK ( fact_orders[review_score] ) && fact_orders[review_score] <= 2 ),
     CALCULATE ( COUNTROWS ( fact_orders ), NOT ISBLANK ( fact_orders[review_score] ) )
 )
 

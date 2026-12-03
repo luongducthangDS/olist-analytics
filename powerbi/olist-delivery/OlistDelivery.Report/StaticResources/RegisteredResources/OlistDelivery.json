@@ -1,0 +1,12 @@
+{
+  "name": "Olist delivery",
+  "dataColors": [
+    "#275D9F",
+    "#BA5637",
+    "#267C78",
+    "#78639D"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#18324B",
+  "tableAccent": "#275D9F"
+}

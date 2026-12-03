@@ -2,6 +2,14 @@
 
 > **Portfolio Standard:** Case study phân tích hiệu suất vận hành logistics thương mại điện tử theo chuẩn 4 giai đoạn & 12 thành phần quốc tế, kết hợp SQL Modeling (DuckDB), kiểm định kinh tế lượng (OLS HC3 Robust Errors & Logistic Regression), Power BI Star Schema và Executive Decision Memo.
 
+## Power BI · Giao hàng Olist
+
+**3 trang phân tích, 1 trang đối soát, 96.470 đơn đã giao.** Kết quả trong Power BI Desktop khớp SQL ở **12/12 kịch bản**, mỗi kịch bản kiểm tra 9 chỉ số. Tuyến São Paulo → Rio de Janeiro có tỷ lệ trễ 14,1% so với nền toàn mạng 6,77%, tương đương khoảng 600 đơn trễ vượt nền.
+
+[![Trang ưu tiên tuyến vận tải](powerbi/olist-delivery/screenshots/02-tuyen-van-tai.png)](powerbi/olist-delivery/README.md)
+
+[Xem cả bốn trang và kết quả đối soát](powerbi/olist-delivery/README.md) · [Mở dự án Power BI](powerbi/olist-delivery/OlistDelivery.pbip)
+
 ![Executive Dashboard Preview](reports/figures/00_dashboard_preview.png)
 
 ---

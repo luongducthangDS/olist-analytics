@@ -1,0 +1,39 @@
+table 'Tuyến vận tải'
+	lineageTag: 2f70022c-bd64-5822-94a6-32679d3af4b7
+
+	column 'Tuyến'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tuyến
+		lineageTag: f35d7065-c693-5563-b5e3-a4ff42748bac
+
+	column 'Bang bán'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Bang bán
+		lineageTag: e16d219f-e2d2-5edd-8808-b89394a12893
+
+	column 'Bang nhận'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Bang nhận
+		lineageTag: 6d356b1a-5ffb-5c51-bcc6-bcce72f06e82
+
+	column 'Vùng nhận'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Vùng nhận
+		lineageTag: abb90777-4a39-513b-9352-bee981294432
+
+	partition 'Tuyến vận tải' = m
+		mode: import
+		source =
+				let
+				    Blob = Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate),
+				    Columns = {"Tuyến", "Bang bán", "Bang nhận", "Vùng nhận"},
+				    Rows = Csv.Document(Blob, [Delimiter=",", Columns=Columns, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Nulls = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Columns),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"Tuyến", type text}, {"Bang bán", type text}, {"Bang nhận", type text}, {"Vùng nhận", type text}}, "en-US")
+				in Typed
+
+	annotation PBI_ResultType = Table
